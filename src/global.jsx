@@ -25,6 +25,7 @@ export default function ({ url, title, children }) {
 
         {/* Manual */}
         <link rel="stylesheet" href="/src/scss/main.scss" />
+        <link rel="stylesheet" href="/src/scss/blocks/ap-main.scss" />
         <script type="module" defer src="/js/main.js"></script>
       </Head>
 

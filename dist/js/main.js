@@ -1,12 +1,5 @@
 console.log('{main.js} is loaded')
-// header
-import '/js/sections/header/mobile-menu.js';
 
-// face
-// import './sections/face/'
+import APComponentCollection from "/js/sections/ap/main.js"
 
-// reviews
-import '/js/sections/reviews/swiper.js';
-
-// trusted-by
-import '/js/sections/trusted-by/swiper.js'
+new APComponentCollection()
