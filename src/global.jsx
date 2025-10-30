@@ -29,14 +29,7 @@ export default function ({ url, title, children }) {
       </Head>
 
       <div className="wrapper typo-body">
-        <Header />
         <div className="grow">{children}</div>
-        <Footer />
-
-        <div className="dialogs"></div>
-        <div className="popovers">
-          <MobileMenu className="mobile-menu-index" />
-        </div>
       </div>
     </>
   )

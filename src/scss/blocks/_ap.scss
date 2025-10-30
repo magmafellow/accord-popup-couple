@@ -1,0 +1,45 @@
+@use "../utils/variables" as *;
+@use "../helpers/" as *;
+
+.ap {
+  // @include flex-center-y;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  &__item {
+    width: 100%;
+  }
+
+  &__label {
+    gap: rem(10);
+  }
+
+  &__arrow {
+    width: 20px;
+    height: 20px;
+  }
+
+  // ---------accordion-like-----------
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: rem(12);
+    padding-inline: rem(6);
+    cursor: pointer;
+    background-color: rgb(0, 0, 0, 0.07);
+  }
+
+  &__content-wrapper {
+    height: 0;
+    overflow: hidden;
+    transition: all 1.5s;
+  }
+  &__content {
+    padding: rem(8);
+    background-color: rgb(0, 0, 0, 0.15);
+  }
+
+  // ==========================
+}
