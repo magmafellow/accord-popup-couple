@@ -3,43 +3,114 @@
 
 .ap {
   // @include flex-center-y;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: start;
 
   &__item {
-    width: 100%;
-  }
-
-  &__label {
-    gap: rem(10);
+    display: flex;
+    gap: rem(4);
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
   }
 
   &__arrow {
     width: 20px;
     height: 20px;
+    transition: all 0.3s;
   }
 
   // ---------accordion-like-----------
   &__item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding-block: rem(12);
     padding-inline: rem(6);
-    cursor: pointer;
-    background-color: rgb(0, 0, 0, 0.07);
+    border-top: 1px solid gray;
   }
 
   &__content-wrapper {
     height: 0;
     overflow: hidden;
-    transition: all 1.5s;
+    transition: all 0.5s, opacity .001s;
+    opacity: 0;
   }
   &__content {
     padding: rem(8);
-    background-color: rgb(0, 0, 0, 0.15);
+    border-radius: rem(12);
+    background-color: rgb(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+
+    label {
+      display: flex;
+      gap: rem(10);
+      align-items: center;
+    }
   }
 
+  &__item {
+    width: 100%;
+  }
+
+  // ==========================
+
+  // ---------popup-like-----------
+  @include tablet-above {
+    &__content-wrapper {
+      transition: all 0.5s, height .001s;
+      height: auto;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      top: var(--ap-item-height);
+      left: 0;
+    }
+    &__content {
+      border-radius: rem(16);
+      padding-block: rem(16);
+      padding-inline: rem(20);
+      border: 1px solid rgb(0, 123, 255, 0.5);
+      background-color: rgb(165, 208, 255);
+    }
+    &__item {
+      width: fit-content;
+      padding-block: rem(4);
+      padding-inline: rem(8);
+      border-top-width: 0px;
+    }
+  }
+
+  // ==========================
+}
+
+// ---------general-like-----------
+
+.ap.active {
+  .ap__arrow {
+    transform: rotate(180deg);
+  }
+}
+// ==========================
+
+// ---------accordion-like-----------
+.ap.active {
+  .ap__content-wrapper {
+    height: var(--ap-content-wrapper-height);
+    opacity: 1;
+  }
+}
+// ==========================
+
+@include tablet-above {
+  // ---------popup-like-----------
+  .ap.active {
+    .ap__content-wrapper {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
   // ==========================
 }

@@ -5,7 +5,7 @@ export default function () {
   return (
     <>
       <Head>
-        <title>Main Page | by magmafellow</title>
+        <title>Accordion-popup-coupled</title>
       </Head>
       <APBlock />
     </>

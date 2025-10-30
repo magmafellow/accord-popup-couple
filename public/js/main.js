@@ -1,3 +1,5 @@
 console.log('{main.js} is loaded')
 
-import '/js/sections/ap/main.js';
+import APComponentCollection from "/js/sections/ap/main.js"
+
+new APComponentCollection()

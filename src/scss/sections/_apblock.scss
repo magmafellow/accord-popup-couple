@@ -1,0 +1,17 @@
+@use "../helpers/" as *;
+
+.apblock {
+  &__container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @include tablet-above {
+    &__container {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: rem(24);
+    }
+  }
+}
